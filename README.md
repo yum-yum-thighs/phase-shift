@@ -4,14 +4,10 @@
 **[How the prototype works](docs/CASE_STUDY.md)** ·
 **[StickSlap, another prototype](https://yum-yum-thighs.github.io/stickslap/)**
 
-Pour it. Disperse it. Freeze it in motion.
-
 A three-room puzzle platformer in which the same 128 particles become liquid,
 gas and ice. Every particle collides with the terrain; freezing captures the
 material's actual shape. No account, API key, package installation or build step
 is needed to play.
-
-![Phase Shift gameplay](verification/browser-desktop.png)
 
 ## Play
 
@@ -39,14 +35,14 @@ failure penalty. Reduced-motion preferences are respected.
 Requires Node.js 20 or newer:
 
 ```sh
-npm start
+node server.mjs
 ```
 
 Open the printed address, normally http://127.0.0.1:4173. JavaScript modules need
 HTTP, so use this server rather than opening the HTML as a local file.
 
 ```sh
-npm test
+node --test
 ```
 
 Tests cover the actual physics, complete routes through all three rooms and
