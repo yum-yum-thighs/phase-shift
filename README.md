@@ -4,14 +4,14 @@
 **[How the prototype works](docs/CASE_STUDY.md)** ·
 **[StickSlap, another prototype](https://yum-yum-thighs.github.io/stickslap/)**
 
-A three-room puzzle platformer in which the same 128 particles become liquid,
+A 2005-style browser game in which the same 128 particles become liquid,
 gas and ice. Every particle collides with the terrain; freezing captures the
 material's actual shape. No account, API key, package installation or build step
 is needed to play.
 
 ## Play
 
-Reach the glowing exit. Collecting three sparks is optional.
+Reach the exit door. Collecting all three stars is optional.
 
 | Control | Action |
 | --- | --- |

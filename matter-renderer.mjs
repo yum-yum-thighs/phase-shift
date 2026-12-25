@@ -1,4 +1,4 @@
-const RGB = {solid:[214,244,134],liquid:[130,217,223],gas:[197,181,237]};
+const RGB = {solid:[255,164,22],liquid:[0,149,255],gas:[139,22,206]};
 const rgba=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
 export function matterColor(game){
   const t=game.transition.progress, a=RGB[game.transition.from], b=RGB[game.transition.to];
@@ -43,20 +43,23 @@ function surface(ctx,points,radius,threshold,color,solid=false){
     triangle(a,b,c);triangle(a,c,d);
   }
   const gradient=ctx.createLinearGradient(x0,y0,x0,y1);
-  gradient.addColorStop(0,rgba(color,.96));gradient.addColorStop(1,rgba(color,solid?.8:.6));
+  gradient.addColorStop(0,rgba(color,.96));gradient.addColorStop(1,rgba(color,.99));
   ctx.fillStyle=gradient;ctx.fill();
   ctx.beginPath();for(const [a,b] of edges){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
-  ctx.strokeStyle=solid?'#f0ffcbbb':'#d8ffffbb';ctx.lineWidth=solid?1:.9;ctx.stroke();
+  ctx.lineCap='round';
+  ctx.strokeStyle=solid?'#7a2e04':'#033579';ctx.lineWidth=4;ctx.stroke();
+  ctx.strokeStyle=solid?'#ffef95':'#8fffff';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.lineCap='butt';
 }
 
 function vapor(ctx,points,color,time,t){
   for(const p of points){
     const r=7+6*t+Math.sin(time*1.3+p.id)*2;
     const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-    g.addColorStop(0,rgba(color,.16));g.addColorStop(.4,rgba(color,.08));g.addColorStop(1,rgba(color,0));
+    g.addColorStop(0,rgba(color,.65));g.addColorStop(.4,rgba(color,.33));g.addColorStop(1,rgba(color,0));
     ctx.fillStyle=g;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);
     ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(p.x-p.vx*.025+Math.sin(p.id+time)*4,p.y-p.vy*.025,p.x-p.vx*.065,p.y-p.vy*.065);
-    ctx.strokeStyle=rgba(color,.09);ctx.lineWidth=3;ctx.stroke();
+    ctx.strokeStyle=rgba(color,.4);ctx.lineWidth=3;ctx.stroke();
   }
 }
 

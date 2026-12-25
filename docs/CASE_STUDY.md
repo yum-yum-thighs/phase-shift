@@ -35,7 +35,7 @@ a low tunnel. The mold releases its clamps when the matter freezes.
 | `game-core.mjs` | Room data, phase names and the Game wrapper. |
 | `physics.mjs` | Material simulation, collisions, actions and state. |
 | `matter-renderer.mjs` | Visible liquid, vapor and ice from particle state. |
-| `scenery.mjs` | Cached pixel landscape and terrain textures. |
+| `scenery.mjs` | Cartoon backdrops, platform tiles and the exit door. |
 | `main.mjs` | Input, camera, HUD, sound, overlays and fixed-step loop. |
 | `viewport.mjs` | Maps pointer positions through scaling/fullscreen letterboxing. |
 
@@ -45,7 +45,7 @@ underlying points to help connect the presentation to the model.
 
 ## First-play and feedback
 
-The first room opens immediately. A short prompt above the playfield explains
+The first room opens immediately. A short prompt below the playfield explains
 the goal and changes as the player approaches the grate. A help dialog pauses active play and restores it only when it was running
 before help opened. Room hints describe possible routes. Tabs show completed
 rooms, and active phase buttons expose their state to assistive technology.
