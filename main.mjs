@@ -1,6 +1,6 @@
-import {Game,LEVELS,PHASES,COLORS} from './game-core.mjs';
-import {renderMatter} from './matter-renderer.mjs';
-import {worldPoint} from './viewport.mjs';
+import {Game,LEVELS,PHASES,COLORS} from './game-core.mjs?v=37acc9a';
+import {renderMatter} from './matter-renderer.mjs?v=37acc9a';
+import {worldPoint} from './viewport.mjs?v=37acc9a';
 const $=s=>document.querySelector(s);
 const canvas=$('#game'),ctx=canvas.getContext('2d');
 function sizeCanvas(){canvas.width=matchMedia('(max-width: 760px)').matches?760:1280;canvas.style.aspectRatio=`${canvas.width} / ${canvas.height}`;}
@@ -58,7 +58,7 @@ $('#help-dialog').addEventListener('close',()=>{if(resumeAfterHelp)setPaused(fal
 
 function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}}
 function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.lineWidth=1;}
-import {paintLandscape,drawRock,drawGate} from './scenery.mjs';
+import {paintLandscape,drawRock,drawGate} from './scenery.mjs?v=37acc9a';
 function drawBlock(b){
   if(b.kind==='ceiling'||b.y===60)return;
   if(b.kind==='grate'){roundRect(b.x,b.y,b.w,b.h,4,'#0a414db0','#cef6ef');for(let y=b.y;y<b.y+b.h;y+=20){ctx.fillStyle='#85e5e9';ctx.fillRect(b.x,y,b.w,5);}return;}
